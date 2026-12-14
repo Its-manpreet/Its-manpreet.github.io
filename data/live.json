@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-13T15:57:16Z",
+  "generated_at": "2026-12-14T17:22:45Z",
   "hackatime": {
     "username": "MSDhaliwal",
-    "total_seconds": 147350,
+    "total_seconds": 151236,
     "languages": [
       {
         "name": "JavaScript",
@@ -14,15 +14,19 @@
       },
       {
         "name": "Markdown",
-        "seconds": 12278
+        "seconds": 12525
       },
       {
         "name": "C",
-        "seconds": 9519
+        "seconds": 10496
       },
       {
         "name": "HTML",
         "seconds": 6653
+      },
+      {
+        "name": "C++",
+        "seconds": 2891
       },
       {
         "name": "JSON",
@@ -37,18 +41,14 @@
         "seconds": 1484
       },
       {
-        "name": "C++",
-        "seconds": 1373
-      },
-      {
         "name": "Shell",
         "seconds": 862
       }
     ],
     "top_language": "JavaScript",
     "top_language_seconds": 51382,
-    "week_seconds": 10335,
-    "project_count": 12,
+    "week_seconds": 13974,
+    "project_count": 11,
     "days": [
       {
         "date": "2026-10-05",
@@ -328,7 +328,11 @@
       },
       {
         "date": "2026-12-13",
-        "seconds": 1001
+        "seconds": 3724
+      },
+      {
+        "date": "2026-12-14",
+        "seconds": 1162
       }
     ]
   },
@@ -338,7 +342,7 @@
     "followers": 8,
     "stars": 12,
     "repos_tracked": 10,
-    "commits_30d": 21,
+    "commits_30d": 19,
     "recent_commits": [
       {
         "repo": "sensory-shield",
@@ -357,18 +361,6 @@
         "message": "No audio hitch at sound start; visual protection about twice as fast",
         "date": "2026-11-21T14:40:51Z",
         "url": "https://github.com/Its-manpreet/sensory-shield/commit/edb8ab47e5399573ff06f445445453fc8b9ee9b6"
-      },
-      {
-        "repo": "Its-manpreet.github.io",
-        "message": "Fixed threejs bug",
-        "date": "2026-11-13T20:45:30Z",
-        "url": "https://github.com/Its-manpreet/Its-manpreet.github.io/commit/702146ca7329c52e8bf2a427d98dfeb7a7f8a05e"
-      },
-      {
-        "repo": "Its-manpreet.github.io",
-        "message": "redo full site",
-        "date": "2026-11-13T20:20:21Z",
-        "url": "https://github.com/Its-manpreet/Its-manpreet.github.io/commit/040e3b082565ed3fcefdf35cefc0836ca3c04208"
       }
     ]
   }
