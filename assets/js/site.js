@@ -119,8 +119,17 @@ function startSky(){
   for(let i=0;i<N;i++){const t=i/N*Math.PI*2,r=2+Math.cos(3*t);S[0].push(r*Math.cos(2*t),r*Math.sin(2*t),Math.sin(3*t)*1.4)}
   for(let c=0;c<40;c++)for(let r=0;r<4;r++){const u=c/40*Math.PI*2,v=(r/3-.5)*1.2,k=1+v*Math.cos(u/2);S[1].push(k*Math.cos(u),k*Math.sin(u),v*Math.sin(u/2)*1.3)}
   for(let r=0;r<5;r++)for(let j=0;j<32;j++){const a=j/32*Math.PI*2,rr=.95-r*.06;S[2].push(Math.cos(a)*rr,.8-r*.4,Math.sin(a)*rr)}
-  for(let i=0;i<80;i++){const t=i/80*Math.PI*2;S[3].push(-.5+Math.cos(t)*.85,Math.sin(t)*.85,0)}
-  for(let i=0;i<80;i++){const t=i/80*Math.PI*2;S[3].push(.5+Math.cos(t)*.85,0,Math.sin(t)*.85)}
+  /* Sensory Shield: a domed heater shield - rim, inner rim raised toward you, and a check mark on the boss */
+  {const R0=[];for(let k=0;k<=20;k++){const x=k/20;R0.push([x,.92+.13*x*x])}
+   for(let k=1;k<=16;k++)R0.push([1,1.05-k/16*.8]);
+   for(let k=1;k<=40;k++){const t=k/40,u=1-t;R0.push([u*u+2*u*t*.95,u*u*.25-2*u*t*.75-t*t*1.25])}
+   const loop=R0.concat(R0.slice(1,-1).reverse().map(([x,y])=>[-x,y]));
+   const put=(pts,n,sc,z,closed)=>{const m=closed?pts.length:pts.length-1,L=[0];
+     for(let i=1;i<=m;i++){const a=pts[i-1],b=pts[i%pts.length];L.push(L[i-1]+Math.hypot(b[0]-a[0],b[1]-a[1]))}
+     const tot=L[m];let j=0;for(let k=0;k<n;k++){const d=closed?k/n*tot:k/(n-1)*tot;while(j<m-1&&L[j+1]<d)j++;
+       const a=pts[j],b=pts[(j+1)%pts.length],f=(d-L[j])/((L[j+1]-L[j])||1);
+       S[3].push((a[0]+(b[0]-a[0])*f)*sc,((a[1]+(b[1]-a[1])*f)+.08)*sc-.08,z)}};
+   put(loop,80,1,0,true);put(loop,56,.7,.3,true);put([[-.36,-.02],[-.1,-.32],[.4,.34]],24,1,.46,false)}
   for(let x=0;x<5;x++)for(let y=0;y<8;y++)for(let z=0;z<4;z++)S[4].push((x-2)*.5+(h(x*32+y*4+z)-.5)*.08,(y-3.5)*.35,(z-1.5)*.5);
   for(let i=0;i<80;i++){const t=i/80*Math.PI*4,y=(i/80-.5)*3.2;S[5].push(Math.cos(t)*.6,y,Math.sin(t)*.6)}
   for(let i=0;i<80;i++){const t=i/80*Math.PI*4+Math.PI,y=(i/80-.5)*3.2;S[5].push(Math.cos(t)*.6,y,Math.sin(t)*.6)}
@@ -160,6 +169,8 @@ function startSky(){
    else for(let i=0;i<N&&k<MAX;i++)for(let j=i+1;j<N&&k<MAX;j++){const dx=P[i*3]-P[j*3],dy=P[i*3+1]-P[j*3+1],dz=P[i*3+2]-P[j*3+2];if(dx*dx+dy*dy+dz*dz<th){const o=k*6;L2[o]=P[i*3];L2[o+1]=P[i*3+1];L2[o+2]=P[i*3+2];L2[o+3]=P[j*3];L2[o+4]=P[j*3+1];L2[o+5]=P[j*3+2];k++}}
    lg.setDrawRange(0,k*2);lg.attributes.position.needsUpdate=pg.attributes.position.needsUpdate=true;
    const tx=mob?0:side*vw*.30,ty=mob?vw*.2:0,sc2=mob?.7:1.05;g.position.x+=(tx-g.position.x)*.08;g.position.y+=(ty-g.position.y)*.08;g.scale.setScalar(sc2);
-   const tilt=shape==6?.62:.35+Math.sin(t*.0004)*.15;g.rotation.x+=(tilt-g.rotation.x)*.04;
-   g.rotation.y+=(shape==6?.0025:.004)+vel*.004;cam.rotation.y+=(-mx*.12-cam.rotation.y)*.04;cam.rotation.x+=(-my*.08-cam.rotation.x)*.04;rd.render(sc,cam)};
+   const tilt=shape==6?.62:shape==3?.12+Math.sin(t*.0005)*.06:.35+Math.sin(t*.0004)*.15;g.rotation.x+=(tilt-g.rotation.x)*.04;
+   /* the shield faces you and sways instead of spinning, so it never turns edge-on */
+   if(shape==3){const tg2=Math.sin(t*.0007)*.5,ry=g.rotation.y,base=Math.round((ry-tg2)/(Math.PI*2))*Math.PI*2;g.rotation.y+=(base+tg2-ry)*.03+vel*.002}
+   else g.rotation.y+=(shape==6?.0025:.004)+vel*.004;cam.rotation.y+=(-mx*.12-cam.rotation.y)*.04;cam.rotation.x+=(-my*.08-cam.rotation.x)*.04;rd.render(sc,cam)};
   requestAnimationFrame(loop)}).catch(err=>{console.warn('[sky] three.js did not load — using the CSS starfield instead.',err);document.documentElement.classList.add('nosky')})}

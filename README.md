@@ -1,89 +1,92 @@
 # msdhaliwal.in
 
-One page, one scroll. Hand-written HTML, CSS and JavaScript — no framework, no build step. GitHub Pages serves the repository root as-is.
+Source for [msdhaliwal.in](https://msdhaliwal.in), the portfolio of Manpreet Singh Dhaliwal: a computer engineering student at Thapar Institute of Engineering and Technology, Patiala.
+
+It's a single page you scroll through, written by hand in HTML, CSS and JavaScript. There's no framework and no build step. GitHub Pages serves `master` as it is.
+
+## Stack
+
+- **Motion**: GSAP with ScrollTrigger and Draggable, and Lenis for smooth scrolling
+- **3D sky**: three.js. Stars fly past as you scroll, and a point mesh changes shape for each chapter.
+- **Type**: Bricolage Grotesque and Inter, self-hosted as woff2
+- **Live stats**: a Python stdlib script plus a daily GitHub Action that pulls Hackatime and GitHub figures
+
+Every vendor script is self-hosted in `assets/vendor/`. The page loads nothing from a third-party origin unless three.js fails to load locally.
+
+## Layout
 
 ```
-index.html                 the page: hero → three projects → also built → now → contact
-resume.html                printable résumé (Cmd/Ctrl+P → PDF, fits one A4 page)
+index.html                  the page: hero → Quoter → CloudKeep → Sensory Shield → also built → now → contact
+resume.html                 printable résumé, one A4 page
 404.html
-assets/css/site.css        the whole design system
-assets/js/site.js          guide line, melting name, chips, palette-free page logic
-assets/vendor/             gsap + ScrollTrigger + Draggable, lenis, three.js (all self-hosted)
-assets/fonts/              Bricolage Grotesque + Inter (woff2, latin + latin-ext)
-data/live.json             generated — Hackatime + GitHub figures
-scripts/fetch_stats.py     regenerates data/live.json (Python stdlib only, no dependencies)
-.github/workflows/stats.yml  runs it every morning and commits the result
-CNAME                      msdhaliwal.in
+assets/css/site.css         design tokens and every style for the page
+assets/css/resume.css       résumé, screen and print
+assets/js/site.js           chapters, guide line, name animation, chips, cursor, live stats, three.js sky
+assets/vendor/              gsap, ScrollTrigger, Draggable, lenis, three.module
+assets/fonts/               woff2, latin + latin-ext
+assets/img/og.png           1200×630 social card
+data/live.json              generated, don't edit
+scripts/fetch_stats.py      writes data/live.json
+.github/workflows/stats.yml runs the script daily at 02:17 UTC, commits only if the numbers changed
+favicon.*, icon-*.png, apple-touch-icon.png, site.webmanifest
+sitemap.xml, robots.txt, CNAME, .nojekyll
 ```
 
-## Put it live
+## How it fits together
 
-1. Create a **public** repo on GitHub, e.g. `portfolio`.
-2. From this folder:
+**Chapters.** Each `<section class="ch" id="cN">` in `index.html` has a matching entry in the `CH` array at the top of `site.js`:
 
-   ```bash
-   git init -b main
-   git add .
-   git commit -m "Sheet — portfolio"
-   git remote add origin https://github.com/Its-manpreet/portfolio.git
-   git push -u origin main
-   ```
+```js
+{ bg: '#12071d', ac: '#c58bff', sh: 3, sd: -1, n: 'Sensory Shield' }
+//  background   accent        shape  side     label on the guide dot
+```
 
-3. GitHub → **Settings → Pages → Source: Deploy from a branch → `main` / root → Save**.
-4. **Custom domain**: Settings → Pages → Custom domain → `msdhaliwal.in` → Save, then tick **Enforce HTTPS** (the certificate takes a few minutes).
-5. DNS for the apex — replace any old `A` records or the domain keeps resolving to the previous host:
+ScrollTrigger watches every section. When a section reaches the middle of the screen, the background and the `--ac` accent tween to its values and the sky morphs into shape `sh`. That shape sits on side `sd`: `1` is right, `-1` is left.
 
-   ```
-   A     @    185.199.108.153
-   A     @    185.199.109.153
-   A     @    185.199.110.153
-   A     @    185.199.111.153
-   CNAME www  its-manpreet.github.io
-   ```
+**Sky shapes.** `startSky()` builds seven point clouds of 160 points each in `S[0..6]`:
 
-6. Leave `CNAME` and `.nojekyll` in the repo — deleting either breaks the domain or the file serving.
+| # | Chapter | Shape |
+|---|---|---|
+| 0 | Hello | trefoil knot |
+| 1 | Quoter | Möbius strip |
+| 2 | CloudKeep | stacked rings (a bucket) |
+| 3 | Sensory Shield | domed shield with a check mark; it sways instead of spinning |
+| 4 | Also built | jittered lattice |
+| 5 | Now | double helix |
+| 6 | Contact | orrery, three tilted rings |
 
-## How the live numbers work
+Points ease toward the active shape every frame. Lines join any pair closer than about 1.75× the shape's median neighbour spacing, measured once per shape. To add a shape, push exactly 160 points into a new `S[n]`.
 
-`scripts/fetch_stats.py` reads two public sources and writes `data/live.json`:
+**Guide line.** `route()` lays a spline through the gutter between text columns. Text stops at 46vw on the left and starts at 54vw on the right. Scroll progress maps onto the spline, and the dot labels whichever chapter it is passing.
 
-- **Hackatime** (`MSDhaliwal`) — total and weekly coding time, top language, and 40 days of daily buckets.
-- **GitHub** (`Its-manpreet`) — public repos, commits in the last 30 days, the five most recent commits.
+**Live numbers.** On load, `site.js` shows a snapshot (`SNAP`) embedded in the file, then fetches `data/live.json` and replaces it. `fetch_stats.py` reads Hackatime user `MSDhaliwal` and GitHub user `Its-manpreet`. It needs no secret; in Actions, `GITHUB_TOKEN` only raises the rate limit.
 
-`stats.yml` runs it daily at 02:17 UTC and commits only when something changed. The page fetches that file at runtime; a snapshot is also embedded in `site.js` so the first paint is never empty, and if the file is older than three weeks the strip says so instead of pretending.
+**Fallbacks.**
+- With JavaScript off, every word is still in the HTML.
+- `prefers-reduced-motion` turns off smooth scrolling, the sky, the guide animation and the name animation.
+- Without WebGL, a CSS starfield replaces the sky.
 
-Run it by hand any time:
+## SEO
+
+- One `<h1>` carrying the full name, in the raw HTML. The JS splits "Dhaliwal" into letters without duplicating the text.
+- A JSON-LD `@graph` in `index.html`: `WebSite`, `ProfilePage`, a `Person` (birthplace, schools, `sameAs`), and an `ItemList` of projects. `resume.html` points back to the same `#person`.
+- Open Graph and Twitter tags, plus favicon files Google can crawl. Search results ignore data-URI icons.
+- `sitemap.xml` with `lastmod`. **Update the dates whenever the page content changes.**
+
+## Run it locally
+
+`fetch` doesn't work from `file://`, so serve the folder:
+
+```bash
+python3 -m http.server 8080
+```
+
+To refresh the numbers by hand:
 
 ```bash
 python3 scripts/fetch_stats.py
-GITHUB_TOKEN=ghp_… python3 scripts/fetch_stats.py   # raises the GitHub rate limit
 ```
 
-## Editing it
+## Licence
 
-- **Copy** lives directly in `index.html`, in reading order. No partials, no templating.
-- **Colours and type** are tokens at the top of `assets/css/site.css`. Each chapter has its own accent (`--ac`), set from the `CH` array at the top of `site.js`.
-- **Adding a chapter** means adding a `<section class="ch" id="cN">` and a matching entry in `CH` — the guide line, the marker label and the scroll colour all follow from that array.
-- **The guide line** routes itself: text ends at 46vw on the left and starts at 54vw on the right, so the line lives in the gap between them and can be tuned in `route()`.
-
-## Notes
-
-- Reads fully with JavaScript off (content is in the HTML; the numbers fall back to the snapshot).
-- `prefers-reduced-motion` disables the smooth scroll, the sky, the guide animation and the melting name.
-- No WebGL → the sky is skipped silently; everything else is CSS.
-- Local preview needs a server (`fetch` will not run from `file://`):
-
-  ```bash
-  python3 -m http.server 8080
-  ```
-
-## If the stats stop moving
-
-The workflow needs write access to push its commit: **Settings → Actions → General → Workflow permissions → Read and write**.
-You can also run it by hand: **Actions → Refresh live stats → Run workflow**. Each successful run commits `data/live.json`,
-which triggers a new Pages deploy; the page then fetches the new numbers on the next load.
-
-Quick health check on a live site:
-
-- `https://msdhaliwal.in/data/live.json` — should return JSON with a recent `generated_at`.
-- `https://msdhaliwal.in/assets/vendor/three.module.min.js` — should return JavaScript, not a 404.
+The code is free to read and learn from. The copy, résumé and images are mine.
