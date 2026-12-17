@@ -1,8 +1,8 @@
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
-const CH=[{bg:'#05060d',ac:'#d7ff3f',sh:0,sd:1,n:'Hello'},{bg:'#150a04',ac:'#ffb347',sh:1,sd:-1,n:'Quoter'},{bg:'#04111d',ac:'#5cc8ff',sh:2,sd:1,n:'CloudKeep'},{bg:'#12071d',ac:'#c58bff',sh:3,sd:-1,n:'Discord Bridge'},{bg:'#1a0812',ac:'#ff7a9c',sh:4,sd:1,n:'Also built'},{bg:'#04140d',ac:'#7dffb2',sh:5,sd:-1,n:'Now'},{bg:'#05060d',ac:'#d7ff3f',sh:6,sd:1,n:'Contact'}];
-$('.name').innerHTML=[...'Dhaliwal'].map(c=>`<span><i>${c}</i></span>`).join('');
+const CH=[{bg:'#05060d',ac:'#d7ff3f',sh:0,sd:1,n:'Hello'},{bg:'#150a04',ac:'#ffb347',sh:1,sd:-1,n:'Quoter'},{bg:'#04111d',ac:'#5cc8ff',sh:2,sd:1,n:'CloudKeep'},{bg:'#12071d',ac:'#c58bff',sh:3,sd:-1,n:'Sensory Shield'},{bg:'#1a0812',ac:'#ff7a9c',sh:4,sd:1,n:'Also built'},{bg:'#04140d',ac:'#7dffb2',sh:5,sd:-1,n:'Now'},{bg:'#05060d',ac:'#d7ff3f',sh:6,sd:1,n:'Contact'}];
+{const nm=$('.name');nm.innerHTML=[...nm.textContent.trim()].map(c=>`<span class="l"><i>${c}</i></span>`).join('')}
 $('#cp').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText('manpreetdhaliwal1482008@gmail.com');b.textContent='Copied'}catch(x){b.textContent='Select the email'}setTimeout(()=>b.textContent='Copy',1800)};
 
 /* live numbers: fetches data/live.json when hosted, otherwise shows the snapshot from 13 Nov 2026 */
@@ -70,7 +70,7 @@ else{
  gsap.ticker.add(draw);
  ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{setP(s.progress);const pb=document.getElementById('prog');if(pb)pb.style.width=(s.progress*100).toFixed(2)+'%'}});
  /* name: letters rise in, then lean toward the pointer with a falloff; the mask is dropped after the intro so nothing clips */
- const sp=$$('.name span'),it=sp.map(s=>$('i',s)),sv=it.map(()=>0);let nx=-999,ny=-999,intro=false;
+ const sp=$$('.name .l'),it=sp.map(s=>$('i',s)),sv=it.map(()=>0);let nx=-999,ny=-999,intro=false;
  gsap.from(it,{yPercent:110,duration:1.4,ease:'expo.out',stagger:.06,delay:.2,onComplete(){intro=true;sp.forEach(s=>s.style.overflow='visible')}});
  addEventListener('mousemove',e=>{nx=e.clientX;ny=e.clientY});document.addEventListener('mouseleave',()=>{nx=ny=-999});
  gsap.ticker.add(()=>{if(!intro)return;it.forEach((el,k)=>{
@@ -112,7 +112,7 @@ function startSky(){
     make three's WebGLRenderer fail with "existing context of a different type" */
  try{const probe=document.createElement('canvas');
    if(!(probe.getContext('webgl2')||probe.getContext('webgl'))){document.documentElement.classList.add('nosky');return}}catch(e){document.documentElement.classList.add('nosky');return}
- const loadThree=()=>import('./assets/vendor/three.module.min.js')
+ const loadThree=()=>import('../vendor/three.module.min.js')
   .catch(()=>import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'));
  loadThree().then(T=>{const N=160,R=1.45,S=[[],[],[],[],[],[],[]],h=i=>{const x=Math.sin(i*12.9898)*43758.5453;return x-Math.floor(x)};
   const nm=(a,R)=>{let c=[0,0,0];for(let i=0;i<a.length;i++)c[i%3]+=a[i];c=c.map(v=>v/(a.length/3));let m=0;for(let i=0;i<a.length;i+=3){for(let k=0;k<3;k++)a[i+k]-=c[k];m=Math.max(m,Math.hypot(a[i],a[i+1],a[i+2]))}for(let i=0;i<a.length;i++)a[i]*=R/m};
