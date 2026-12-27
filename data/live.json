@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-26T08:37:43Z",
+  "generated_at": "2026-12-27T08:47:57Z",
   "hackatime": {
     "username": "MSDhaliwal",
-    "total_seconds": 167733,
+    "total_seconds": 188017,
     "languages": [
       {
         "name": "JavaScript",
-        "seconds": 51910
+        "seconds": 65604
       },
       {
         "name": "Python",
@@ -14,41 +14,41 @@
       },
       {
         "name": "Markdown",
-        "seconds": 15787
+        "seconds": 25993
+      },
+      {
+        "name": "HTML",
+        "seconds": 13981
       },
       {
         "name": "C",
         "seconds": 10496
       },
       {
-        "name": "HTML",
-        "seconds": 7710
-      },
-      {
         "name": "C++",
         "seconds": 3115
+      },
+      {
+        "name": "CSS",
+        "seconds": 3061
+      },
+      {
+        "name": "JSON",
+        "seconds": 2805
       },
       {
         "name": "Objective-C",
         "seconds": 2125
       },
       {
-        "name": "JSON",
-        "seconds": 2116
-      },
-      {
-        "name": "Text",
-        "seconds": 1524
-      },
-      {
-        "name": "Shell",
-        "seconds": 862
+        "name": "SQL",
+        "seconds": 1753
       }
     ],
     "top_language": "JavaScript",
-    "top_language_seconds": 51910,
-    "week_seconds": 10611,
-    "project_count": 9,
+    "top_language_seconds": 65604,
+    "week_seconds": 30894,
+    "project_count": 10,
     "days": [
       {
         "date": "2026-10-05",
@@ -380,18 +380,40 @@
       },
       {
         "date": "2026-12-26",
-        "seconds": 776
+        "seconds": 21060
+      },
+      {
+        "date": "2026-12-27",
+        "seconds": 0
       }
     ]
   },
   "github": {
     "username": "Its-manpreet",
-    "public_repos": 11,
+    "public_repos": 12,
     "followers": 8,
     "stars": 12,
-    "repos_tracked": 10,
-    "commits_30d": 2,
+    "repos_tracked": 11,
+    "commits_30d": 9,
     "recent_commits": [
+      {
+        "repo": "HACK-8",
+        "message": "Added link to site",
+        "date": "2026-12-26T17:55:11Z",
+        "url": "https://github.com/Its-manpreet/HACK-8/commit/75ff6c90da1c16506155acdede4884eb741ffc75"
+      },
+      {
+        "repo": "HACK-8",
+        "message": "Create CNAME",
+        "date": "2026-12-26T17:29:09Z",
+        "url": "https://github.com/Its-manpreet/HACK-8/commit/d414cbc0722c6a14f87af94be864bf420b178dd0"
+      },
+      {
+        "repo": "HACK-8",
+        "message": "final touches",
+        "date": "2026-12-26T17:27:29Z",
+        "url": "https://github.com/Its-manpreet/HACK-8/commit/076e0357c6170e4ae554cf7fc54c42c154e14b45"
+      },
       {
         "repo": "Its-manpreet.github.io",
         "message": "Shield shape for Sensory Shield, drop skip link, rewrite README",
