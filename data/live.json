@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-28T09:46:42Z",
+  "generated_at": "2026-12-29T09:31:18Z",
   "hackatime": {
     "username": "MSDhaliwal",
-    "total_seconds": 188017,
+    "total_seconds": 195949,
     "languages": [
       {
         "name": "JavaScript",
-        "seconds": 65604
+        "seconds": 66409
       },
       {
         "name": "Python",
@@ -14,7 +14,7 @@
       },
       {
         "name": "Markdown",
-        "seconds": 25993
+        "seconds": 27761
       },
       {
         "name": "HTML",
@@ -34,20 +34,20 @@
       },
       {
         "name": "JSON",
-        "seconds": 2805
+        "seconds": 2925
       },
       {
         "name": "Objective-C",
         "seconds": 2125
       },
       {
-        "name": "SQL",
-        "seconds": 1753
+        "name": "TypeScript",
+        "seconds": 2025
       }
     ],
     "top_language": "JavaScript",
-    "top_language_seconds": 65604,
-    "week_seconds": 30774,
+    "top_language_seconds": 66409,
+    "week_seconds": 38706,
     "project_count": 10,
     "days": [
       {
@@ -380,15 +380,19 @@
       },
       {
         "date": "2026-12-26",
-        "seconds": 21060
+        "seconds": 21180
       },
       {
         "date": "2026-12-27",
-        "seconds": 0
+        "seconds": 2473
       },
       {
         "date": "2026-12-28",
-        "seconds": 0
+        "seconds": 3198
+      },
+      {
+        "date": "2026-12-29",
+        "seconds": 2140
       }
     ]
   },
