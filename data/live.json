@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-29T09:31:18Z",
+  "generated_at": "2026-12-30T09:18:19Z",
   "hackatime": {
     "username": "MSDhaliwal",
-    "total_seconds": 195949,
+    "total_seconds": 198576,
     "languages": [
       {
         "name": "JavaScript",
@@ -25,6 +25,10 @@
         "seconds": 10496
       },
       {
+        "name": "JSON",
+        "seconds": 3600
+      },
+      {
         "name": "C++",
         "seconds": 3115
       },
@@ -33,21 +37,17 @@
         "seconds": 3061
       },
       {
-        "name": "JSON",
-        "seconds": 2925
+        "name": "TypeScript",
+        "seconds": 2431
       },
       {
         "name": "Objective-C",
         "seconds": 2125
-      },
-      {
-        "name": "TypeScript",
-        "seconds": 2025
       }
     ],
     "top_language": "JavaScript",
     "top_language_seconds": 66409,
-    "week_seconds": 38706,
+    "week_seconds": 41333,
     "project_count": 10,
     "days": [
       {
@@ -392,7 +392,11 @@
       },
       {
         "date": "2026-12-29",
-        "seconds": 2140
+        "seconds": 4767
+      },
+      {
+        "date": "2026-12-30",
+        "seconds": 0
       }
     ]
   },
